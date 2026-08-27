@@ -1,6 +1,8 @@
 import pygame
 import random
 
+import gameplay
+
 # Initiate Pygame
 
 pygame.init()
@@ -202,6 +204,9 @@ def race_screen():
     global current_lane
     global mcqueen_x
 
+    lives = 3
+    nitro = 3
+
     running = True
 
     # Temporary hand_x for testing
@@ -293,6 +298,8 @@ def race_screen():
                 mcqueen_y
             )
         )
+
+        gameplay.draw_hud(screen, lives, nitro, WIDTH)
 
 
         pygame.display.update()
