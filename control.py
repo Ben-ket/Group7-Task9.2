@@ -2,7 +2,7 @@ from ultralytics import YOLO
 import cv2
 
 model = YOLO(
-    r"C:\Users\abdul\OneDrive\Desktop\group task 9\Group7-Task9.2\model_v1.pt"
+    r"C:\Users\abdul\OneDrive\Desktop\group task 9\model_v2.pt"
 )
 
  # function to get the actual_x
@@ -21,6 +21,7 @@ if not cap.isOpened():
 while True:
     ret , frame = cap.read() # read the live stream
     boost = False
+    actual_x = 0
     results = model.track(frame,persist=True,tracker="bytetrack.yaml") # track the class and saves its id 
     for r in results :
 
