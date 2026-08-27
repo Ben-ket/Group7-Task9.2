@@ -2,7 +2,7 @@ from ultralytics import YOLO
 import cv2
 
 model = YOLO(
-    r"C:\Users\abdul\OneDrive\Desktop\group task 9\Group7-Task9.2\model_v1.pt"
+    r"YOLO-model/model_v2.pt"
 )
 
  # function to get the actual_x

@@ -17,12 +17,12 @@ clock = pygame.time.Clock()
 
 # Load Images
 
-background = pygame.image.load("road.png")
-mcqueen = pygame.image.load("mcqueen.png")
-enemy1 = pygame.image.load("enemy1.png")
-enemy2 = pygame.image.load("enemy2.png")
-enemy3 = pygame.image.load("enemy3.png")
-enemy4 = pygame.image.load("enemy4.png")
+background = pygame.image.load("imgs/road.png")
+mcqueen = pygame.image.load("imgs/mcqueen.png")
+enemy1 = pygame.image.load("imgs/enemy1.png")
+enemy2 = pygame.image.load("imgs/enemy2.png")
+enemy3 = pygame.image.load("imgs/enemy3.png")
+enemy4 = pygame.image.load("imgs/enemy4.png")
 
 
 background = pygame.transform.scale(
