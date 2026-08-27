@@ -21,6 +21,7 @@ if not cap.isOpened():
 while True:
     ret , frame = cap.read() # read the live stream
     boost = False
+    actual_x=0
     results = model.track(frame,persist=True,tracker="bytetrack.yaml") # track the class and saves its id 
     for r in results :
 
