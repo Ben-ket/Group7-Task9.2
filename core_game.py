@@ -203,6 +203,7 @@ def race_screen():
 
     global current_lane
     global mcqueen_x
+    global enemy_speed
 
     lives = 3
     nitro = 0
@@ -240,6 +241,9 @@ def race_screen():
         # Move Enemy
 
         enemy_y += enemy_speed
+
+        # Bonus - Increase speed over time
+        enemy_speed += 0.001
 
         # attempt to spawn nitro if none are on screen
         if nitro_item is None:
