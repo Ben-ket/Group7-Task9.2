@@ -12,21 +12,34 @@ if not cap.isOpened():
     exit()
 
 while True:
-    ret, frame = cap.read()
-
-
-
+    ret , frame = cap.read()
+    boost = False
     results = model.track(frame,persist=True,tracker="bytetrack.yaml")
     for r in results :
         print(r.boxes.xyxy.data)
-        cls_id = r.boxes.cls
+        box = r.boxes
 
-        for i in range(len(cls_id)) : 
+        for i in range(len(box)) : 
             
           cls = int(r.boxes.cls[i])    
+          x1,y1,x2,y2 = box.xyxy[i]
 
-          if r.boxes.cls == 0 :
-            x_center = abs((x1-x2)/2)
+          if cls == 0 :
+            x_center = (x1 + x2)/2
+            actual_x = x_center/frame.shape[1]          
+            print(actual_x)
+            boost = False
+            print(boost)
+
+          elif cls == 1 :
+              x_center = (x1 + x2)/2
+              actual_x = x_center/frame.shape[1]          
+              print(actual_x)
+              boost = True
+              print (boost)
+
+          else :
+             print("not detected")
 
 
     annotated_frame = results[0].plot()
