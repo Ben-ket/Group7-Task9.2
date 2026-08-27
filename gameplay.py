@@ -1,4 +1,5 @@
 import pygame
+import random
 
 
 ICON_SIZE = (35, 35)
@@ -6,12 +7,17 @@ MARGIN_RIGHT = 20
 MARGIN_TOP = 20
 SPACING = 10
 
+NITRO_ITEM_SIZE = (80, 80)
+NITRO_SPAWN_CHANCE = 0.005
+
+
 heart_img = None
 nitro_img = None
+nitro_pickup_img = None
 
 def init_assets():
     # loads and scales images
-    global heart_img, nitro_img
+    global heart_img, nitro_img, nitro_pickup_img
     
     
     raw_heart = pygame.image.load("imgs/live.png").convert_alpha()
@@ -19,6 +25,7 @@ def init_assets():
     
     heart_img = pygame.transform.scale(raw_heart, ICON_SIZE)
     nitro_img = pygame.transform.scale(raw_nitro, ICON_SIZE)
+    nitro_pickup_img = pygame.transform.scale(raw_nitro, NITRO_ITEM_SIZE)
 
 
 def draw_hud(screen, lives, nitro, screen_width):
@@ -45,3 +52,22 @@ def check_collision(player_x, player_y, player_width, player_height, enemy_x, en
     enemy_rect = pygame.Rect(enemy_x, enemy_y, enemy_width, enemy_height)
     
     return player_rect.colliderect(enemy_rect)
+
+
+def create_nitro_item(lane_centers):
+    # randomly spawns nitro
+    if random.random() < NITRO_SPAWN_CHANCE:
+        lane = random.randrange(3)
+        nitro_x = lane_centers[lane] - NITRO_ITEM_SIZE[0] / 2
+        nitro_y = -NITRO_ITEM_SIZE[1]
+        return {"x": nitro_x, "y": nitro_y, "active": True}
+    return None
+
+
+def draw_nitro_item(screen, nitro_item):
+    # drawing the nitro
+    if nitro_pickup_img is None:
+        init_assets()
+        
+    if nitro_item and nitro_item["active"]:
+        screen.blit(nitro_pickup_img, (nitro_item["x"], nitro_item["y"]))

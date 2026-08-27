@@ -215,6 +215,8 @@ def race_screen():
     # Create first enemy
     enemy_x, enemy_y, enemy_lane, enemy_image = create_enemy()
 
+    nitro_item = None
+
     while running:
 
         
@@ -233,12 +235,30 @@ def race_screen():
 
         mcqueen_x = lane_centers[current_lane]
 
+        player_draw_x = mcqueen_x - 50
 
         # Move Enemy
 
         enemy_y += enemy_speed
 
-        player_draw_x = mcqueen_x - 50
+        # attempt to spawn nitro if none are on screen
+        if nitro_item is None:
+            nitro_item = gameplay.create_nitro_item(lane_centers)
+        # nitro collision
+        if nitro_item:
+            nitro_item["y"] += enemy_speed
+
+            # pickup collision (max nitro at 3)
+            if gameplay.check_collision(player_draw_x, mcqueen_y, 100, 140, 
+                                       nitro_item["x"], nitro_item["y"], 50, 50):
+                nitro = min(3, nitro + 1)
+                nitro_item = None
+            
+            # remove if it falls past the bottom
+            elif nitro_item["y"] > HEIGHT:
+                nitro_item = None
+
+        # check enemy collision
         if gameplay.check_collision(player_draw_x, mcqueen_y, 100, 140, enemy_x, enemy_y, enemy_width, enemy_height):
             lives -= 1
             # respawn Enemy
@@ -284,6 +304,7 @@ def race_screen():
             4
         )
 
+        gameplay.draw_nitro_item(screen, nitro_item)
 
         # Draw Enemy
 
