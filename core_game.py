@@ -205,7 +205,7 @@ def race_screen():
     global mcqueen_x
 
     lives = 3
-    nitro = 3
+    nitro = 0
 
     running = True
 
@@ -238,8 +238,16 @@ def race_screen():
 
         enemy_y += enemy_speed
 
+        player_draw_x = mcqueen_x - 50
+        if gameplay.check_collision(player_draw_x, mcqueen_y, 100, 140, enemy_x, enemy_y, enemy_width, enemy_height):
+            lives -= 1
+            # respawn Enemy
+            enemy_x, enemy_y, enemy_lane, enemy_image = create_enemy()
+            
+            if lives <= 0:
+                running = False  # end
 
-        
+
         # Respawn Enemy
         
 

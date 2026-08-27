@@ -38,3 +38,10 @@ def draw_hud(screen, lives, nitro, screen_width):
         x = screen_width - MARGIN_RIGHT - (i + 1) * ICON_SIZE[0] - (i * SPACING)
         y = nitro_top
         screen.blit(nitro_img, (x, y))
+
+def check_collision(player_x, player_y, player_width, player_height, enemy_x, enemy_y, enemy_width, enemy_height):
+
+    player_rect = pygame.Rect(player_x, player_y, player_width, player_height)
+    enemy_rect = pygame.Rect(enemy_x, enemy_y, enemy_width, enemy_height)
+    
+    return player_rect.colliderect(enemy_rect)
