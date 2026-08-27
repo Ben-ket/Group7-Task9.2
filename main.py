@@ -34,6 +34,7 @@ def update_camera_tracking():
         ret, frame = cap.read()
         if not ret:
             continue
+        frame = cv2.flip(frame, 1)
 
         results = model.track(frame, persist=True, tracker="bytetrack.yaml", imgsz=320, verbose=False)
         
@@ -309,7 +310,7 @@ def race_screen():
     nitro_item = None
     last_nitro_time = 0
     nitro_cooldown = 2.0
-    nitro_invincibility_duration = 2.0 # Duration of invincibility after nitro use
+    nitro_invincibility_duration = 1.5 # Duration of invincibility after nitro use
     is_invincible = False
     invincibility_timer = 0
 
