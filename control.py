@@ -21,15 +21,15 @@ if not cap.isOpened():
 while True:
     ret , frame = cap.read() # read the live stream
     boost = False
-    results = model.track(frame,persist=True,tracker="bytetrack.yaml")
+    results = model.track(frame,persist=True,tracker="bytetrack.yaml") # track the class and saves its id 
     for r in results :
-        print(r.boxes.xyxy.data)
-        box = r.boxes
+
+        box = r.boxes 
 
         for i in range(len(box)) : 
             
           cls = int(r.boxes.cls[i])    
-          x1,y1,x2,y2 = box.xyxy[i]
+          x1,y1,x2,y2 = box.xyxy[i] # determine the x and y for each class
 
           if cls == 0 :
            
@@ -45,16 +45,16 @@ while True:
           else :
              print("not detected")
 
-        car_control = { actual_x,boost}
+        car_control = { actual_x,boost} # but the car control data in a data structure
         print(car_control)
              
 
 
-    annotated_frame = results[0].plot()
+    annotated_frame = results[0].plot()   # to view the bounding box and the tracking id in the frame
 
     cv2.imshow("webcam control", annotated_frame)
 
-    if cv2.waitKey(1) & 0xFF == ord('q'):
+    if cv2.waitKey(1) & 0xFF == ord('q'): # if the user press "q" the app will be ended
         break
 
 cap.release()
