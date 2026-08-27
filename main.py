@@ -54,6 +54,10 @@ def update_camera_tracking():
                 else:
                     print("not detected")
 
+            annotated_frame = results[0].plot()   # to view the bounding box and the tracking id in the frame
+            cv2.imshow("webcam control", annotated_frame)
+            cv2.waitKey(1)
+
         with tracking_lock:
             if local_actual_x is not None:
                 latest_actual_x = local_actual_x
@@ -292,7 +296,7 @@ def race_screen():
     global enemy_speed
 
     lives = 3
-    nitro = 2
+    nitro = 1
 
     running = True
 
@@ -319,6 +323,7 @@ def race_screen():
             actual_x = latest_actual_x
             boost = latest_boost
 
+        print((actual_x*540)+180)
             
         # --------------
 
@@ -457,8 +462,6 @@ def race_screen():
 
 
         pygame.display.update()
-
-        # clock.tick(60) # moved dt calculation above
 
 
 # Main
