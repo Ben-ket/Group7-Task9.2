@@ -5,14 +5,21 @@ model = YOLO(
     r"C:\Users\abdul\OneDrive\Desktop\group task 9\Group7-Task9.2\model_v1.pt"
 )
 
-cap = cv2.VideoCapture(0)
+ # function to get the actual_x
+def get_actual_x (x1,x2,frame) :
+    x_center = (x1 + x2)/2
+    actual_x = x_center/frame.shape[1]  
+    return actual_x
+
+
+cap = cv2.VideoCapture(0) # to use the webcam
 
 if not cap.isOpened():
     print("Cannot open webcam")
     exit()
 
 while True:
-    ret , frame = cap.read()
+    ret , frame = cap.read() # read the live stream
     boost = False
     results = model.track(frame,persist=True,tracker="bytetrack.yaml")
     for r in results :
@@ -25,21 +32,22 @@ while True:
           x1,y1,x2,y2 = box.xyxy[i]
 
           if cls == 0 :
-            x_center = (x1 + x2)/2
-            actual_x = x_center/frame.shape[1]          
-            print(actual_x)
-            boost = False
-            print(boost)
+           
+            actual_x = get_actual_x(x1,x2,frame)
+            
+            
 
           elif cls == 1 :
-              x_center = (x1 + x2)/2
-              actual_x = x_center/frame.shape[1]          
-              print(actual_x)
+              actual_x = get_actual_x(x1,x2,frame)         
               boost = True
-              print (boost)
+              
 
           else :
              print("not detected")
+
+        car_control = { actual_x,boost}
+        print(car_control)
+             
 
 
     annotated_frame = results[0].plot()
